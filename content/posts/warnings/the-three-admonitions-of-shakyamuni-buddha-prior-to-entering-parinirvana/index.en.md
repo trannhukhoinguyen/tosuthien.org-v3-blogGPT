@@ -4,7 +4,7 @@ slug: 'the-three-admonitions-of-shakyamuni-buddha-prior-to-entering-parinirvana'
 date: 2026-11-17
 description: ''
 categories: ['warning']
-tags: ['buddha-words']
+tags: ['Buddha words', 'Great Parinirvana sutra']
 updated: '2026-11-17'
 ---
 

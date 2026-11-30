@@ -4,7 +4,7 @@ slug: 'the-three-admonitions-of-shakyamuni-buddha-prior-to-entering-parinirvana'
 date: 2026-11-17
 description: ''
 categories: ['warning']
-tags: ['buddha-words']
+tags: ['Buddha words', 'Great Parinirvana sutra']
 updated: '2026-11-17'
 ---
 
@@ -32,7 +32,6 @@ Nói xong nhập Siêu thiền lần thứ ba, từ Sơ thiền cho đến Diệ
 “Ta dùng Phật nhãn quán khắp tất cả các pháp trong tam giới, thực tế của vô minh tính vốn giải thoát, tìm khắp mười phương đều chẳng thể được.
 Vì căn bản của vô minh chẳng có, nên nhánh lá của vô minh đều sẵn giải thoát, vì vô minh giải thoát nên lão tử đều được giải thoát . Do nhân duyên này nay ta an trụ nơi Thường Tịch Diệt Quang (ánh sáng thường tịch diệt) gọi là đại Niết Bàn”.
 </blockquote>
-
 
 Lời cảnh cáo kể trên đều do lòng đại bi bất khả tư nghì của Phật, thuận nghịch nhập siêu thiền rồi nói ra.
 Kẻ gặp được sự dạy bảo này, nên lấy xương mình làm bút, lột da mình làm giấy, chích máu mình làm mực, viết ra để cạnh mình, chẳng nên giây phút tạm quên, chẳng nên sát na mất sự chiếu soi.

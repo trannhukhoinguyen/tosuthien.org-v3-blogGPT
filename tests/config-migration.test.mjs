@@ -9,7 +9,7 @@ import { validateConfig } from '../src/lib/validate-config.ts';
 import {
   sineValue,
   sinePath,
-} from '../content/posts/demos/article-enhancements/sine-wave.ts';
+} from '../src/resources/sine-wave.ts';
 
 test('baseUrl derives deployment paths without duplicating the origin or directory', () => {
   for (const value of [

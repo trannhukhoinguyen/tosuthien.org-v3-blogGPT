@@ -1,0 +1,455 @@
+---
+title: 'Tổ chức nội dung: tệp tin, ngôn ngữ và tài nguyên'
+slug: 'content-bundle'
+date: 2026-09-28
+description: 'Quản lý bài viết, trang, danh mục, thẻ và tệp đính kèm thông qua các tệp tin và gói nội dung (bundle).'
+categories: ['guide']
+tags: ['content', 'i18n']
+draft: true
+math: true
+mermaid: true
+lightbox: true
+callouts: true
+toc: true
+shareCover: true
+---
+
+import SineWave from '../../../../src/resources/SineWave.astro';
+
+Các bài viết, trang độc lập, danh mục và thẻ đều nằm trong thư mục `content/`. Bạn có thể sắp xếp chúng vào các thư mục con và sử dụng phần frontmatter để khai báo tiêu đề, đường dẫn (slug) cùng các thông tin chi tiết khác.
+
+## Bốn loại nội dung
+
+| Thư mục               | Mục đích                                         |
+| --------------------- | ----------------------------------------------- |
+| `content/posts/`      | Các bài viết                                    |
+| `content/pages/`      | Các trang độc lập và phần giới thiệu trang tích hợp |
+| `content/categories/` | Tên, mô tả, ảnh bìa và nội dung của danh mục    |
+| `content/tags/`       | Tên, mô tả, ảnh bìa và nội dung của thẻ         |
+
+Mỗi loại đều hỗ trợ định dạng Markdown, MDX và cấu trúc thư mục lồng nhau.
+
+## Tệp tin và đường dẫn
+
+Sử dụng tệp `hello.md` hoặc `hello.mdx` cho một nội dung độc lập. Đối với hình ảnh và các tệp đính kèm, hãy tạo một thư mục chứa tệp `index.md` hoặc `index.mdx` để làm điểm truy cập chính (entry point) cho gói nội dung đó.
+
+Thuộc tính `slug` xác định đường dẫn của nội dung. Ví dụ, `slug: content-bundle` sẽ tạo ra đường dẫn `/en/posts/content-bundle/` (theo chính sách tiền tố ngôn ngữ mặc định).
+Khi bạn di chuyển các thư mục quản lý, đường dẫn (slug) đã được thiết lập cụ thể sẽ không thay đổi.
+
+## Chi tiết bài viết
+
+```yaml
+title: Một bài viết mẫu
+slug: example
+date: 2026-01-01
+description: Giới thiệu bài viết trong một câu.
+categories: [guide]
+tags: [astro, content]
+image: ./resources/cover.webp
+featured: true
+```
+
+Các trường `categories` và `tags` tham chiếu đến slug của danh mục và thẻ tương ứng. Thiết lập `featured: true` sẽ đưa bài viết vào mục được ghim (pinned) trên thanh bên.
+Thông tin về ngày tháng và trạng thái xuất bản được đề cập trong phần [Xuất bản và di chuyển dữ liệu](../migration/). ## Hình ảnh và tệp đính kèm
+
+Tham chiếu đến hình ảnh và tệp trong gói (bundle) bằng đường dẫn tương đối:
+
+![Một dải màu chuyển từ xanh dương sang xanh lơ](./resources/cover.webp)
+
+Ví dụ về các tệp đính kèm: [văn bản thuần](./resources/readme.txt), [mã nguồn Python](./resources/example.py), [trang HTML](./example.html), [tệp Markdown](./resources/notes.md) và [tệp lưu trữ (archive)](./resources/example.zip). Các tệp này sẽ được xuất bản cùng với gói nội dung trong quá trình xây dựng (build).
+
+## Nội dung đa ngôn ngữ
+
+Sử dụng các tệp có hậu tố ngôn ngữ, chẳng hạn như `index.zh.mdx` và `index.en.md`, đặt trong cùng một thư mục để cung cấp các bản dịch cho một mục nội dung.
+Các tệp độc lập cũng hỗ trợ quy tắc đặt tên tương tự, ví dụ: `hello.zh.md` và `hello.en.mdx`.
+
+Menu ngôn ngữ cho phép người dùng truy cập nội dung tương ứng. Xem phần [Ngôn ngữ và bản dịch](https://bloggpt.reincarnatey.net/en/content/languages) để biết cách cấu hình và thêm các ngôn ngữ khác.
+
+## Mẫu soạn thảo (Templates)
+
+```sh title="Terminal"
+pnpm new post my-first-post --title "Bài viết đầu tiên của tôi"
+pnpm new post a-bundle --use bundle --title "Bài viết kèm tệp đính kèm"
+pnpm new page contact --use bundle
+```
+
+---
+
+Bạn có thể chọn loại nội dung là `post` (bài viết), `page` (trang), `category` (danh mục) hoặc `tag` (thẻ); đặt tiêu đề bằng tham số `--title`; và chọn mẫu soạn thảo bằng tham số `--use`.
+Các mẫu này được lưu trữ trong thư mục `archetypes/` và có thể tùy chỉnh để phù hợp với quy trình viết bài của bạn.
+
+## Thời điểm xuất bản trong tương lai
+
+Hãy đặt `date` (ngày) vào một thời điểm trong tương lai. Bài viết sẽ được xuất bản khi trang web được xây dựng lại (rebuild) sau thời điểm đó.
+Bạn có thể thiết lập lịch xây dựng trang web trên nền tảng lưu trữ để tự động hóa quá trình xuất bản.
+
+## Hidden post
+
+Với thiết lập `hidden: true`, bài viết vẫn giữ nguyên địa chỉ truy cập trực tiếp nhưng sẽ bị loại bỏ khỏi danh sách bài viết, các chuyên mục, thẻ, kho lưu trữ, kết quả tìm kiếm, tính năng đọc ngẫu nhiên, RSS và sơ đồ trang web (Sitemap).
+Hãy sử dụng tùy chọn này cho các nội dung được chia sẻ trực tiếp thông qua đường dẫn.
+
+## Draft post
+
+Hãy đặt `draft: true` để lưu bản nháp. Bật tùy chọn `posts.showDraftsInDev` để xem trước bản nháp trong quá trình phát triển.
+Khi đã hoàn thiện, hãy đổi giá trị này thành `false`, sau đó thực hiện xây dựng (build) và xuất bản.
+
+Bên cạnh định dạng văn bản Markdown tiêu chuẩn, Where1Returns còn cung cấp các khung chú thích (callouts), công thức toán học, sơ đồ, hộp hiển thị ảnh (lightbox) và hỗ trợ các thành phần tương tác thông qua MDX.
+
+## Khung chú thích (Callouts)
+
+> [!QUESTION]
+> Question Question Question
+
+> [!NOTE]
+> **Note**, [liên kết](https://mermaid.js.org/syntax/flowchart.html) `Note`
+
+> [!INFO]
+> Info Info Info
+
+> [!TIP]
+> Helpful advice for doing things better or more easily.
+
+> [!SUCCESS]
+> Key information users need to know to achieve their goal.
+
+> [!IMPORTANT]
+> Key information users need to know to achieve their goal.
+
+> [!WARNING]
+> Urgent info that needs immediate user attention to avoid problems.
+
+> [!CAUTION]
+> Advises about risks or negative outcomes of certain actions.
+
+> [!DANGER]
+> Advises about risks or negative outcomes of certain actions.
+
+### Tiêu đề tùy chỉnh
+
+> [!WARNING] Kiểm tra trước khi xuất bản
+> Hãy xem trước bài viết và xác nhận rằng các hình ảnh cũng như liên kết đều hoạt động chính xác.
+
+Bạn có thể tạo khung chú thích bằng các ký hiệu như `> [!NOTE]` hoặc `> [!TIP]`. Hãy thêm tiêu đề tùy chỉnh ngay sau ký hiệu đó.
+
+## Công thức toán học (KaTeX)
+
+Các công thức toán học nội dòng như $E=mc^2$ sẽ hiển thị ngay trong dòng văn bản.
+Đối với các công thức hiển thị độc lập, hãy đặt chúng trong cặp ký hiệu `$$`:
+
+$$\frac{1}{3}$$
+
+$$
+\int_0^1 x^2\,dx = \frac{1}{3}
+$$
+
+## Sơ đồ (Mermaid)
+
+Bạn có thể tạo sơ đồ bằng cách sử dụng khối mã (code block) với định danh [`mermaid` DOC](https://mermaid.js.org/syntax/flowchart.html):
+
+```mermaid
+---
+config:
+  theme: default
+  look: classic
+  layout: dagre
+---
+flowchart LR
+  subgraph Client
+    UI[Web app]
+    Cache[(Local cache)]
+  end
+  subgraph Services
+    API[API gateway]
+    Auth[Auth service]
+    Orders[Order service]
+  end
+  subgraph Storage
+    DB[(Orders DB)]
+  end
+  UI --> API
+  UI --> Cache
+  API --> Auth
+  API --> Orders
+  Orders --> DB
+  Auth -. token .-> UI
+```
+
+Hãy mở rộng phần mã nguồn để xem chi tiết. Màu sắc của sơ đồ sẽ tự động thay đổi tùy theo chế độ hiển thị sáng hoặc tối.
+
+## Hộp hiển thị ảnh (PhotoSwipe lightbox)
+
+Nhấp vào hình ảnh để xem ở kích thước đầy đủ. Bạn có thể phóng to, chuyển đổi giữa các ảnh hoặc nhấn phím Escape để đóng hộp hiển thị.
+
+![Tranh màu nước tông xanh dương và xanh lơ](./gallery-a.webp)
+
+![Hiện tượng cực quang xanh lơ trên bầu trời xanh thẫm](./gallery-b.webp)
+
+## Các thành phần tương tác trong MDX
+
+Hãy kéo các thanh trượt để điều chỉnh biên độ, chu kỳ và pha ban đầu của sóng hình sin.
+Biểu đồ sẽ cập nhật ngay lập tức.
+Sử dụng các phím mũi tên để thực hiện những điều chỉnh nhỏ, hoặc nhấp vào “Reset” (Đặt lại) để khôi phục các giá trị ban đầu.
+
+<SineWave lang="en" />
+
+## Chèn một thành phần (component)
+
+Nhập (import) một thành phần vào tệp `.mdx`, sau đó đặt nó vào phần nội dung:
+
+```mdx
+import SineWave from './SineWave.astro';
+
+<SineWave lang="en" />
+```
+
+Ví dụ này giữ `SineWave.astro`, cùng với các hàm hỗ trợ tính toán và nội dung văn bản đi kèm, ngay trong gói (bundle) của bài viết.
+Thuộc tính `lang` được dùng để thiết lập ngôn ngữ giao diện cho thành phần đó.
+Đối với các thành phần chỉ dùng một lần, hãy đặt chúng trong gói của bài viết tương ứng, hoặc viết mã đánh dấu (markup) đơn giản trực tiếp trong tệp MDX.
+Với các thành phần được sử dụng chung cho nhiều bài viết, hãy đặt chúng vào thư mục `custom/components/` và nhập vào bằng cách sử dụng đường dẫn tương đối.
+
+## Cấu hình cho từng mục (entry)
+
+Bạn có thể thiết lập các giá trị mặc định chung cho các thành phần mở rộng (enhancements), đồng thời ghi đè lên các giá trị này trong phần frontmatter của từng mục. Xem thêm tại mục [Các tùy chọn ghi đè cho thành phần mở rộng](../enhancement-overrides/).
+
+## DISPLAY in FRONMATTER
+
+Bạn có thể tùy chọn các thông tin hiển thị trên trang bài viết, chẳng hạn như tiêu đề, tác giả và ngày tháng. Các thiết lập chung được quản lý tại `article.display`, trong khi các thiết lập riêng cho từng bài viết được cấu hình thông qua thuộc tính `display` trong phần frontmatter.
+
+## Chọn thông tin hiển thị
+
+| Trường        | Nội dung hiển thị                 |
+| ------------- | --------------------------------- |
+| `title`       | Tiêu đề, mô tả và các danh mục    |
+| `author`      | Tác giả                           |
+| `published`   | Ngày xuất bản                     |
+| `readingTime` | Thời gian đọc ước tính            |
+| `updated`     | Ngày cập nhật gần nhất            |
+| `tags`        | Các thẻ (tags) ở cuối bài         |
+| `share`       | Nút và bảng tùy chọn chia sẻ      |
+| `navigation`  | Bài viết trước và bài viết tiếp theo |
+
+Mặc định, tất cả các thiết lập đều được bật. Nếu trường `updated` được cung cấp và khác với ngày xuất bản, thông tin về lần cập nhật gần nhất sẽ hiển thị ở cuối bài viết.
+
+## Tùy chỉnh cho từng bài viết
+
+Ví dụ, để ẩn thông tin tác giả và thời gian đọc cho một bài viết cụ thể:
+
+```yaml
+display:
+author: false
+readingTime: false
+```
+
+Các trường khác sẽ kế thừa thiết lập chung. Việc đặt giá trị `true` hoặc `false` trong frontmatter của một bài viết sẽ ghi đè lên thiết lập mặc định chung.
+
+## Các trang độc lập
+
+Các trang độc lập (như trang [About Where1Returns](../../about/)) cũng hỗ trợ hiển thị tiêu đề, tác giả, ngày tháng, thời gian đọc, thông tin cập nhật và tùy chọn chia sẻ. Hãy chọn các thông tin phù hợp cho từng trang.
+
+Xem thêm mục [Các tùy chọn nâng cao](../enhancement-overrides/) để biết thêm về các cải tiến nội dung, và mục [Xuất bản và di chuyển dữ liệu](../migration/) để tìm hiểu về các trạng thái xuất bản.
+
+## Màu sắc trước ngôn từ
+
+Một dải màu (gradient) có thể mang đến cho trang viết một khởi đầu tĩnh lặng. Những mảng sáng tạo nên khoảng thở, những mảng tối hơn tạo thành điểm nhấn thị giác, còn các hạt li ti (grain) điểm thêm kết cấu cho những dải màu chuyển tiếp mượt mà.
+
+Ngôn từ xuất hiện sau màu sắc, trải dài theo độ rộng tự nhiên của dòng chữ. Có những đoạn văn phù hợp với các câu ngắn, dứt khoát; lại có những ý tưởng đòi hỏi khoảng lặng dài hơn, sử dụng câu văn dài để kết nối các phần trước và sau đó. Tiêu đề, đoạn văn và khoảng trắng cùng phối hợp để tạo nên nhịp điệu cho trải nghiệm đọc.
+
+> Hãy dành sự tập trung cho nội dung và để lại khoảng trống cho việc đọc.
+
+## Một sắc màu khác
+
+![Màu nước xanh dương và xanh lơ](/images/illustrations/blue-flow.webp)
+
+Hình minh họa đóng vai trò như một khoảng dừng giữa các đoạn văn. Ánh mắt người đọc chuyển từ ngôn từ sang màu sắc, rồi quay trở lại với đoạn văn tiếp theo, mang đến một nhịp điệu mới cho trang viết.
+
+## Để lại khoảng trống
+
+Một bài viết có thể ngắn gọn hoặc được triển khai một cách từ tốn. Hãy đặt các ý tưởng liên quan gần nhau và đảm bảo mỗi đoạn văn đều có trọng tâm rõ ràng, từ đó tạo nên một không gian thoải mái cho người đọc.
+
+Các tính năng như công thức toán học, sơ đồ, trình xem ảnh (lightbox), khung chú thích (callout), mục lục và ảnh bìa chia sẻ tự động đều hỗ trợ cả thiết lập mặc định toàn cục lẫn tùy chọn ghi đè cho từng bài viết.
+
+## Thiết lập mặc định toàn cục
+
+Bạn có thể đặt các giá trị mặc định trong mục `article` tại tệp `blog.config.ts`. Mục lục được điều khiển bởi `toc.enabled`, còn ảnh bìa chia sẻ tự động được điều khiển bởi `shareCover.enabled`.
+
+## Ghi đè theo từng bài viết
+
+Hãy thêm các trường mà bạn muốn điều chỉnh vào phần frontmatter (phần thông tin cấu hình ở đầu tệp) của bài viết hoặc trang độc lập:
+
+```yaml
+math: true
+mermaid: false
+lightbox: true
+callouts: true
+toc: true
+shareCover: false
+```
+
+Giá trị `true` dùng để bật tính năng, `false` để tắt; nếu không khai báo, trường đó sẽ kế thừa thiết lập mặc định toàn cục. Bạn chỉ cần liệt kê những trường muốn thay đổi.
+
+## Các tùy chọn khả dụng
+
+| Trường       | Tính năng                     |
+| ------------ | ---------------------------- |
+| `math`       | Công thức toán học (KaTeX)   |
+| `mermaid`    | Sơ đồ (Mermaid)              |
+| `lightbox`   | Trình xem ảnh (PhotoSwipe)   |
+| `callouts`   | Khung chú thích (Callouts)   |
+| `toc`        | Mục lục bài viết             |
+| `shareCover` | Ảnh bìa chia sẻ tự động (Satori) |
+
+Nếu tắt các tính năng như công thức toán học, sơ đồ hoặc khung chú thích, nội dung sẽ hiển thị dưới dạng mã nguồn gốc hoặc văn bản trích dẫn thông thường. Nếu tắt tính năng tạo ảnh bìa chia sẻ tự động, hệ thống sẽ sử dụng ảnh bìa đã thiết lập cho bài viết đó để hiển thị khi chia sẻ.
+
+Hãy trải nghiệm các tính năng này tại mục [Bổ trợ bài viết](../article-enhancements/). Các thiết lập hiển thị tiêu đề và tác giả được đề cập trong phần [Tùy chọn hiển thị bài viết](../display-options/).
+
+### Danh sách công việc (Task lists)
+
+- [x] Hoàn thành bài viết
+- [x] Kiểm tra các liên kết nội bộ
+- [ ] Đọc lại một lần trên màn hình hẹp
+
+## Trích dẫn và đường kẻ phân cách
+
+> Văn bản trích dẫn được hỗ trợ,
+>
+> > bao gồm cả các trích dẫn lồng nhau.
+
+Các đường kẻ phân cách cũng được hỗ trợ.
+
+---
+
+## Bảng biểu
+
+| Nội dung     | Cú pháp    | Mục đích |
+| :---------- | :----------: | -----------------: |
+| Tiêu đề     | `## Heading` | Tổ chức các phần |
+| Trích dẫn   | `> ​​Text`   | Bổ sung ngữ cảnh |
+| Mã trong dòng | Dấu backtick (`) | Xác định các biến |
+
+Các bảng có kích thước lớn sẽ tự động cuộn theo chiều ngang trong phạm vi hiển thị của chúng.
+
+## Khối mã nguồn (Code blocks)
+
+```ts title="greeting.ts" {2,5}
+type Reader = { name: string };
+const reader: Reader = { name: 'Where1Returns' };
+
+function greeting({ name }: Reader) {
+return `Hello, ${name}!`;
+}
+```
+
+```sh title="Terminal"
+pnpm check
+pnpm build
+```
+
+Các khối mã nguồn hỗ trợ tô sáng cú pháp, hiển thị tên tệp, đánh dấu dòng và tính năng sao chép. Cấu hình các chủ đề sáng/tối cho mã nguồn và hiển thị số dòng trong mục `appearance`.
+
+## Hình ảnh
+
+![Tranh màu nước tông xanh dương và xanh lơ](/images/illustrations/blue-flow.webp)
+
+Chèn hình ảnh bằng cú pháp `![mô tả](đường_dẫn)`. Xem phần [Tổ chức nội dung](../content-bundle/) để biết thêm về các tệp tin và tệp đính kèm, đồng thời tham khảo [Cải tiến bài viết](../article-enhancements/) để tìm hiểu về cách thêm công thức toán học, sơ đồ và các thành phần tương tác.
+
+## CONFIGURATION
+
+Sử dụng `blog.config.ts` để điều chỉnh giao diện, nội dung và các tương tác trên trang web. Quản lý danh sách liên kết bạn bè trong `friends.config.ts`, đồng thời thêm các kiểu định dạng hoặc tập lệnh tùy chỉnh thông qua các tệp tin nằm trong thư mục `custom/`.
+
+## Thông tin trang web và nội dung văn bản
+
+`site` dùng để thiết lập tên trang web, địa chỉ miền chính thức (production address), ngôn ngữ và múi giờ; `author` dùng để thiết lập tên tác giả, tiểu sử, ảnh đại diện và các liên kết mạng xã hội. Các tiêu đề trên trang chủ, gợi ý tìm kiếm và nội dung ở chân trang (footer) được quản lý trong mục `text`.
+
+Các nội dung văn bản có thể là chuỗi ký tự thuần túy hoặc các đối tượng đa ngôn ngữ (localized maps):
+
+```ts
+author: {
+name: { zh: '站点作者', en: 'Site author' },
+bio: {
+zh: '记录日常与想法。',
+en: 'Notes from everyday life.',
+},
+}
+```
+
+Chọn ngôn ngữ cho nội dung thông qua `site.locales`; nếu thiếu bản dịch cho giao diện, hệ thống sẽ tự động sử dụng ngôn ngữ mặc định thay thế. Người đóng góp có thể thêm bản dịch mới tại thư mục `src/i18n/`, đăng ký chúng trong tệp `i18n.config.ts` tại cùng thư mục đó, rồi gửi cả hai vào kho lưu trữ (repository).
+
+## Giao diện
+
+```ts title="blog.config.ts"
+appearance: {
+defaultTheme: 'system',
+pageTransition: 'fade',
+codeThemes: { light: 'github-light', dark: 'github-dark' },
+showCodeLineNumbers: false,
+categoryCoverStyle: 'thumbnail',
+}
+```
+
+Bạn có thể chọn giao diện sáng (light), tối (dark) hoặc theo thiết lập hệ thống (system), tùy chỉnh hiệu ứng chuyển trang và giao diện hiển thị mã nguồn (code themes). Các thẻ danh mục (category cards) hỗ trợ nhiều kiểu ảnh bìa: ảnh thu nhỏ (thumbnail), hiệu ứng mờ dần về phía bên phải (right-fading) hoặc ảnh nền toàn phần (full-background). Bạn cũng có thể điều chỉnh kiểu ảnh bìa cho từng danh mục riêng biệt thông qua thuộc tính `coverStyle`. ## Điều hướng, chân trang và các liên kết khác
+
+`sidebar.items` thiết lập điều hướng ở thanh bên, còn `sidebar.menu` thiết lập menu tại tên trang web ở góc trên bên trái. Các mục này có thể dẫn đến các trang tích hợp sẵn, trang độc lập hoặc liên kết bên ngoài. Khi liên kết một trang tích hợp sẵn thông qua thuộc tính `page`, hệ thống sẽ tự động sử dụng tiêu đề, mô tả và phần giới thiệu từ mục tương ứng trong cấu hình trang.
+
+`footer` cho phép thiết lập ngày bắt đầu, tác giả giữ bản quyền, giấy phép nội dung và thông tin ghi nhận chủ đề (theme). Phần liên kết đến các trang khác (friend links) hỗ trợ phân nhóm, hiển thị ảnh đại diện, mô tả và tính năng tìm kiếm.
+
+## Chia sẻ và thống kê
+
+`sharing.copyFormat` quy định nội dung thông báo khi sao chép liên kết chia sẻ; `sharing.platforms` thiết lập tên nền tảng, biểu tượng và đường dẫn tương ứng. Bạn có thể sử dụng các biến giữ chỗ (placeholder) như `{title}`, `{description}`, `{author}`, `{blog}` và `{url}`.
+
+`article.shareCover` cho phép tùy chỉnh kích thước, màu sắc và phông chữ cho ảnh bìa chia sẻ được tạo tự động bằng Satori. `statistics` giúp kiểm soát các chỉ số riêng lẻ, biểu đồ nhiệt (heatmap) về tần suất đăng bài và thanh hiển thị độ dài bài viết.
+
+## Các tiện ích mở rộng toàn cục
+
+| Tệp                      | Mục đích                                     |
+| ------------------------ | ------------------------------------------- |
+| `custom/head.html`       | Thêm nội dung vào phần `<head>`             |
+| `custom/body-start.html` | Thêm nội dung vào đầu phần `<body>`         |
+| `custom/body-end.html`   | Thêm nội dung vào cuối phần `<body>`        |
+| `custom/styles.css`      | Các kiểu định dạng (CSS) tùy chỉnh           |
+| `custom/client.ts`       | Chạy tập lệnh (script) khi tải trang và xử lý dọn dẹp |
+| `custom/components/`     | Các thành phần MDX dùng chung cho nhiều bài viết |
+
+Vui lòng tham khảo [tài liệu về chủ đề (theme)](https://bloggpt.reincarnatey.net/en/config/reference) để xem chi tiết tất cả các trường cấu hình, giá trị mặc định và ví dụ minh họa.
+
+## Tìm kiếm bài viết
+
+Trang chủ và bảng tìm kiếm đều hỗ trợ tìm kiếm nội dung. Phạm vi mặc định là “Bài viết” (Articles); “Tiêu đề” (Titles) chỉ bao gồm tiêu đề và mô tả bài viết; “Nội dung” (Body) chỉ bao gồm phần thân bài; còn “Mọi nơi” (Everywhere) bao gồm bài viết, danh mục, thẻ (tags) và các trang độc lập.
+
+Kết quả tìm kiếm trong phần thân bài sẽ hiển thị kèm theo ngữ cảnh xung quanh. Hãy nhấp vào một đoạn văn để chuyển đến đoạn khớp với từ khóa tìm kiếm.
+
+## Hoàn thiện lệnh và bài viết
+
+Nhập `/` để hiển thị các lệnh tương ứng, hoặc nhập `@` để gợi ý tiêu đề từ tất cả các bài viết công khai.
+
+| Lệnh          | Hành động                                              |
+| ------------- | ------------------------------------------------------ |
+| `/random`     | Mở ngẫu nhiên một bài viết công khai gần đây           |
+| `/lang en`    | Chuyển đổi ngôn ngữ giao diện                          |
+| `/theme dark` | Thay đổi giao diện (hỗ trợ các tùy chọn: sáng, tối, hệ thống) |
+| `/status`     | Mở số liệu thống kê của blog                           |
+| `/categories` | Mở mục lục danh mục                                    |
+| `/archives`   | Mở kho lưu trữ bài viết                                |
+
+## Phím tắt
+
+| Phím tắt                     | Hành động                |
+| ---------------------------- | ------------------------ |
+| `Ctrl+K` / `⌘+K`             | Mở tìm kiếm              |
+| `Ctrl+Shift+S` / `⌘+Shift+S` | Bật/tắt thanh bên        |
+| `Ctrl+Shift+O` / `⌘+Shift+O` | Quay về trang chủ        |
+| `Shift+Esc`                  | Di chuyển con trỏ vào ô nhập liệu trang chủ |
+| `Ctrl+/` / `⌘+/`             | Xem danh sách phím tắt   |
+
+Bạn có thể thay đổi kích thước thanh bên bằng cách kéo cạnh của nó, hoặc sử dụng các phím mũi tên khi đã chọn vào công cụ điều chỉnh kích thước. ## Theo dõi dàn ý
+
+Các đường kẻ ngắn ở phía bên trái thể hiện cấp độ của các tiêu đề. Di chuyển con trỏ qua các đường này để xem trước các phần nội dung.
+
+Hãy nhấp vào “Mở rộng dàn ý bài viết” hoặc dừng con trỏ tại cùng vị trí đó để tự động hiển thị toàn bộ dàn ý. Trên các màn hình hẹp, bạn có thể sử dụng nút ở phía trên cùng. Một khung viền nét đứt sẽ đánh dấu các phần nội dung đang hiển thị trên màn hình. Bạn có thể nhấn giữ chuột trái và di chuyển dọc theo dàn ý để điều hướng nhanh chóng.
+
+## Chia sẻ
+
+Di chuyển con trỏ hoặc chọn mục “Chia sẻ” để xem ảnh bìa và sao chép liên kết. Nhấp vào nút chính để sao chép thông điệp theo định dạng đã thiết lập. Khi chọn một nền tảng mạng xã hội, trang chia sẻ của nền tảng đó sẽ được mở ra.
+
+## Thống kê trang web
+
+Bạn có thể truy cập phần thống kê thông qua menu tác giả ở góc dưới bên trái, hoặc bằng cách nhập `/status` vào ô nhập liệu trên trang chủ.

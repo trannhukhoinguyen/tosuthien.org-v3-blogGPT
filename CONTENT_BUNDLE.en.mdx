@@ -1,0 +1,260 @@
+---
+title: 'Content organization: files, languages and assets'
+slug: 'content-bundle'
+date: 2026-09-28
+description: 'Manage articles, pages, categories, tags and attachments with files and bundles.'
+categories: ['guide']
+tags: ['content', 'i18n']
+draft: true
+math: true
+mermaid: true
+lightbox: true
+callouts: true
+toc: true
+shareCover: true
+---
+
+import SineWave from '../../../../src/resources/SineWave.astro';
+
+Articles, standalone pages, categories and tags live in `content/`. Organize them in folders and use frontmatter for titles, addresses and other details.
+
+## Four content types
+
+| Directory             | Purpose                                         |
+| --------------------- | ----------------------------------------------- |
+| `content/posts/`      | Articles                                        |
+| `content/pages/`      | Standalone pages and builtin page introductions |
+| `content/categories/` | Category names, descriptions, covers and bodies |
+| `content/tags/`       | Tag names, descriptions, covers and bodies      |
+
+Each type supports Markdown, MDX and nested folders.
+
+## Files and addresses
+
+Use `hello.md` or `hello.mdx` for a standalone file. For images and attachments, create a folder with `index.md` or `index.mdx` as the bundle entry.
+
+`slug` determines the content address. For example, `slug: content-bundle` produces `/en/posts/content-bundle/` under the default language prefix policy. An explicit slug stays the same when you move management folders.
+
+## Article details
+
+```yaml
+title: An example article
+slug: example
+date: 2026-01-01
+description: Introduce the article in one sentence.
+categories: [guide]
+tags: [astro, content]
+image: ./cover.webp
+featured: true
+```
+
+`categories` and `tags` refer to category and tag slugs. `featured: true` places an article in the sidebar’s pinned section. Dates and publication states are covered in [Publishing and migration](../migration/).
+
+## Images and attachments
+
+Reference bundle images and files with relative paths:
+
+![A soft blue and cyan gradient](./cover.webp)
+
+Example attachments: [plain text](./resources/readme.txt), [Python code](./resources/example.py), [an HTML page](./example.html), [a Markdown attachment](./resources/notes.md) and [an archive](./resources/example.zip). They are published with the bundle during a build.
+
+## Multilingual content
+
+Use language-suffixed files such as `index.zh.mdx` and `index.en.md` in the same folder to provide translations of an entry. Standalone files support the same naming pattern, such as `hello.zh.md` and `hello.en.mdx`.
+
+The language menu opens the corresponding content. See [Languages and translations](https://bloggpt.reincarnatey.net/en/content/languages) to configure and add more languages.
+
+## Writing templates
+
+```sh title="Terminal"
+pnpm new post my-first-post --title "My first article"
+pnpm new post a-bundle --use bundle --title "An article with attachments"
+pnpm new page contact --use bundle
+```
+
+## Future Publication Date
+
+Set the `date` to a time in the future. The post will be published once the website is rebuilt after that date.
+You can configure a build schedule on your hosting platform to automate the publication process.
+
+## Hidden Post
+
+With `hidden: true`, the post remains accessible via its direct URL but is excluded from post lists, categories, tags, archives, search results, the "random post" feature, RSS feeds, and the sitemap.
+Use this option for content intended to be shared exclusively via a direct link.
+
+## Draft Post
+
+Set `draft: true` to save a post as a draft. Enable the `posts.showDraftsInDev` option to preview drafts during the development process.
+Once the content is finalized, change this value to `false`, then rebuild and publish the site.
+
+In addition to standard Markdown, Where1Returns supports callouts, mathematical formulas, diagrams, image lightboxes, and interactive components via MDX.
+
+---
+
+Choose a content type with `post`, `page`, `category` or `tag`, set the title with `--title`, and select a template with `--use`. Templates live in `archetypes/` and can be adapted to your writing workflow.
+
+Alongside Markdown typography, Where1Returns provides callouts, math, diagrams and image lightboxes, and supports interactive components in MDX.
+
+## Callouts
+
+> [!NOTE]
+> Callouts support **emphasis**, [links](../markdown/) and `inline code`.
+
+### Custom titles
+
+> [!WARNING] Check before publishing
+> Preview the article and confirm that images and links open correctly.
+
+Create a callout with markers such as `> [!NOTE]` or `> [!TIP]`. Add a custom title after the marker.
+
+## KaTeX math
+
+Inline math such as $E=mc^2$ appears alongside text. Surround display math with `$$`:
+
+$$
+\int_0^1 x^2\,dx = \frac{1}{3}
+$$
+
+## Mermaid diagrams
+
+Write a diagram in a code block marked `mermaid`:
+
+```mermaid
+flowchart LR
+  A[Write content] --> B[Preview locally]
+  B --> C[Build the site]
+  C --> D[Publish]
+```
+
+Expand the source to view it. Diagram colors follow light and dark appearance.
+
+## PhotoSwipe image lightbox
+
+Click an image to view it at full size. Zoom, switch images or press Escape to close the lightbox.
+
+![Blue and cyan watercolor](./gallery-a.webp)
+
+![A cyan aurora in a dark blue sky](./gallery-b.webp)
+
+## MDX interactive components
+
+Drag the sliders to adjust the sine wave’s amplitude, period and initial phase. The graph updates immediately. Use arrow keys for smaller adjustments, or click “Reset” to restore the initial values.
+
+<SineWave lang="en" />
+
+### Insert a component
+
+Import a component in an `.mdx` file, then place it in the body:
+
+```mdx
+import SineWave from './SineWave.astro';
+
+<SineWave lang="en" />
+```
+
+This example keeps `SineWave.astro`, its calculation helper and copy in the article bundle. `lang` sets the component’s interface language. Keep one-off components in their article bundle, or write simple markup directly in MDX. Put components shared by multiple articles in `custom/components/` and import them using relative paths.
+
+## Configure each entry
+
+Set global defaults for enhancements and override them in each entry’s frontmatter. See [Enhancement switches](../enhancement-overrides/).
+
+## Read in this order
+
+| Stage                | Article                                                     | What you can do afterward                                     |
+| -------------------- | ----------------------------------------------------------- | ------------------------------------------------------------- |
+| `Prepare content`      | [Content organization](../content-bundle/)                  | Manage files, translations, attachments and writing templates |
+
+## DISPLAY in FRONTMATTER
+
+You can choose which information to display on your article pages, such as the title, author, and date. Global settings are managed under `article.display`, while settings for individual articles can be configured via the `display` property within the frontmatter.
+
+## Selecting Information to Display
+
+| Field         | Content Displayed                 |
+| ------------- | --------------------------------- |
+| `title`       | Title, description, and categories |
+| `author`      | Author                            |
+| `published`   | Publication date                  |
+| `readingTime` | Estimated reading time            |
+| `updated`     | Date of last update               |
+| `tags`        | Tags (at the end of the article)  |
+| `share`       | Sharing buttons and options       |
+| `navigation`  | Previous and next article links   |
+
+By default, all these elements are enabled. If the `updated` field is provided and differs from the publication date, information regarding the most recent update will appear at the end of the article.
+
+## Customizing for Individual Articles
+
+For example, to hide the author and reading time for a specific article:
+
+```yaml
+display:
+author: false
+readingTime: false
+```
+
+Other fields will inherit the global settings. Setting a value to `true` or `false` within an article's frontmatter will override the global defaults.
+
+## Standalone Pages
+
+Standalone pages (such as the [About Where1Returns](../../about/) page) also support the display of titles, authors, dates, reading times, update information, and sharing options. You may select the appropriate elements for each individual page. See the [Enhancement Overrides](../enhancement-overrides/) section to learn more about content enhancements, and the [Publishing and Migration](../migration/) section to understand publishing states.
+
+## Color Before Words
+
+A color gradient can provide a serene starting point for a page. Lighter areas create breathing room, darker tones serve as visual focal points, and subtle grain adds texture to the smooth transitions between colors.
+
+Words follow color, unfolding across the natural span of a line. Some passages call for short, decisive sentences, while other ideas require longer pauses—using extended sentences to bridge what comes before and after. Headings, paragraphs, and white space work in concert to establish a rhythm for the reading experience.
+
+> Focus on the content, and leave room for the act of reading.
+
+## A Different Hue
+
+![Blue and cyan watercolor wash](/images/illustrations/blue-flow.webp)
+
+Illustrations act as pauses between paragraphs. The reader’s gaze shifts from text to color, then returns to the next passage, introducing a fresh rhythm to the page.
+
+## Leaving Room
+
+A piece of writing can be concise or unfold at a more measured pace. Group related ideas together and ensure each paragraph has a clear focus—this creates a comfortable space for the reader.
+
+Features such as mathematical formulas, diagrams, image lightboxes, callout boxes, tables of contents, and automatically generated share images support both global default settings and individual overrides for each post. ## Global Default Settings
+
+You can define default values ​​within the `article` section of the `blog.config.ts` file. The table of contents is controlled by `toc.enabled`, while the automatic generation of share cover images is managed by `shareCover.enabled`.
+
+## Per-Article Overrides
+
+Add the fields you wish to adjust to the frontmatter (the configuration section at the top of the file) of an individual article or standalone page:
+
+```yaml
+math: true
+mermaid: false
+lightbox: true
+callouts: true
+toc: true
+shareCover: false
+```
+
+Set a field to `true` to enable the feature, or `false` to disable it. If a field is not specified, it will inherit the global default setting. You only need to include the fields you wish to change.
+
+## Available Options
+
+| Field        | Feature                      |
+| ------------ | ---------------------------- |
+| `math`       | Mathematical formulas (KaTeX) |
+| `mermaid`    | Diagrams (Mermaid)           |
+| `lightbox`   | Image viewer (PhotoSwipe)    |
+| `callouts`   | Callout blocks               |
+| `toc`        | Table of contents            |
+| `shareCover` | Automatic share cover (Satori) |
+
+If you disable features such as mathematical formulas, diagrams, or callout blocks, the content will be displayed as raw source code or standard text. If you disable the automatic share cover generation, the system will use the cover image specifically assigned to that article when it is shared.
+
+Explore these features further in the [Article Enhancements](../article-enhancements/) section. Settings for displaying titles and authors are covered under [Article Display Options](../display-options/). ### Task lists
+
+- [x] Complete the article
+- [x] Check internal links
+- [ ] Read through once on a narrow screen
+
+## Quotes and horizontal rules
+
+> Quoted text

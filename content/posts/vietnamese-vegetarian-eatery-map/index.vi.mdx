@@ -9,7 +9,7 @@ tags:
 
 import PlaceMap from "@/components/ui/map/PlaceMap.astro";
 
-export const eateryPlaces = [
+export const oldPlaces = [
 {
     name: "Bếp Chay Diệu An - Thạnh Mỹ Tây",
     lat: 10.790323140184185,
@@ -226,6 +226,22 @@ export const eateryPlaces = [
   lng: 106.73361656531925,
   address: "RPQM+2C5, Hiệp Bình, Hồ Chí Minh, Vietnam",
 }
+];
+
+export const newPlaces = [
+/*  {
+    name: "",
+    lat: ,
+    lng: ,
+    address: "",
+  },*/
+];
+
+
+
+export const eateryPlaces = [
+  ...oldPlaces,
+  ...newPlaces,
 ];
 
 <PlaceMap locations={eateryPlaces} />

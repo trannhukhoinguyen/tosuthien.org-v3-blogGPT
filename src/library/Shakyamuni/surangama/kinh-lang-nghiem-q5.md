@@ -1,7 +1,7 @@
 ---
 title: "LĂNG NGHIÊM [KINH] - Quyển 5"
 description: ""
-category: "Kinh"
+categories: ["Sutra"]
 tags:
   - KINH LĂNG NGHIÊM
   - HT. THÍCH DUY LỰC

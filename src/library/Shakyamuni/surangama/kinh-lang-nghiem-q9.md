@@ -1,7 +1,7 @@
 ---
 title: "LĂNG NGHIÊM [KINH] - Quyển 9"
 description: ""
-category: "Kinh"
+categories: ["Sutra"]
 tags:
   - KINH LĂNG NGHIÊM
   - HT. THÍCH DUY LỰC

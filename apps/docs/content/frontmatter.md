@@ -49,8 +49,8 @@ slug: hello-world
 date: 2026-03-29
 updated: 2026-04-02
 description: 快速了解 Where1Returns 的 Frontmatter 配置与核心写作功能。
-categories: [general]
-tags: [intro, bloggpt]
+categories: ["General"]
+tags: ["intro", "bloggpt"]
 featured: true
 image: ./cover.webp
 math: true

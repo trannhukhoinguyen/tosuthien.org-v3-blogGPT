@@ -49,8 +49,8 @@ slug: hello-world
 date: 2026-03-29
 updated: 2026-04-02
 description: A quick tour of Where1Returns frontmatter options and Markdown features.
-categories: [general]
-tags: [intro, bloggpt]
+categories: ["General"]
+tags: ["intro", "bloggpt"]
 featured: true
 image: ./cover.webp
 math: true

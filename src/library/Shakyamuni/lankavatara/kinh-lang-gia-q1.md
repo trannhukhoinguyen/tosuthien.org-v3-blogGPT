@@ -1,7 +1,7 @@
 ---
 title: "LĂNG GIÀ [KINH] - Quyển 1"
 description: ""
-category: "Kinh"
+categories: ["Sutra"]
 tags: 
   - KINH LĂNG GIÀ
   - HT. THÍCH DUY LỰC

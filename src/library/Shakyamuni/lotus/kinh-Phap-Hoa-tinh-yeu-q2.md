@@ -1,7 +1,7 @@
 ---
 title: "PHÁP HOA [KINH] - Quyển 2"
 description: ""
-category: "Kinh"
+categories: ["Sutra"]
 tags:
   - KINH PHÁP HOA
 image: /images/backgrounds/wide/zen-space.jpeg

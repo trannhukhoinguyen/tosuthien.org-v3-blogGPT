@@ -1,7 +1,7 @@
 ---
 title: "HOA NGHIÊM [KINH] - Phần 4"
 description: ""
-category: "Kinh"
+categories: ["Sutra"]
 tags: 
   - KINH HOA NGHIÊM
   - TINH YẾU

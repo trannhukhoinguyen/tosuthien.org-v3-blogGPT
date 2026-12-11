@@ -1,7 +1,7 @@
 ---
 title: "HẢI ẤN ĐẠI ĐỊNH"
 description: "Chương Hải Ấn Đại Định - CHÁNH PHÁP NHÃN TẠNG"
-category: terminology
+categories: ["Terminology"]
 tags:
   - samadhi
 ---

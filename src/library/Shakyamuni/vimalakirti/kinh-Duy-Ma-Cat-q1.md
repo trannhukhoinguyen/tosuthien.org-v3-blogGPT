@@ -1,7 +1,7 @@
 ---
 title: "DUY MA CẬT [KINH] - Quyển 1"
 description: ""
-category: "Kinh"
+categories: ["Sutra"]
 tags:
   - HT. THÍCH DUY LỰC
   - KINH DUY MA CẬT

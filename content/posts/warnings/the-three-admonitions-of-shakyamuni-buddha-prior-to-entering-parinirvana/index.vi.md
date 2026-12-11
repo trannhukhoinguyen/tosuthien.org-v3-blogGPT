@@ -3,7 +3,7 @@ title: 'Ba lần cảnh cáo khi sắp nhập Niết bàn của Phật Thích Ca
 slug: 'the-three-admonitions-of-shakyamuni-buddha-prior-to-entering-parinirvana'
 date: 2026-11-17
 description: ''
-categories: ['warning']
+categories: ['Warning']
 tags: ['Buddha words', 'Great Parinirvana sutra']
 updated: '2026-11-17'
 ---

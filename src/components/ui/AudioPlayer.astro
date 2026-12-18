@@ -111,15 +111,8 @@ const { selector = '.post-content', title = '', label = 'Listen to Article' } = 
 </div>
 
 <script>
-  let activeStickyObserver: IntersectionObserver | null = null;
 
   function setupAudioPlayer() {
-    // Teardown previous observer if present
-    if (activeStickyObserver) {
-      activeStickyObserver.disconnect();
-      activeStickyObserver = null;
-    }
-
     const root = document.getElementById('audio-player-root');
     if (!root) return;
 
@@ -202,7 +195,6 @@ const { selector = '.post-content', title = '', label = 'Listen to Article' } = 
     let rates = [1.0, 1.25, 1.5, 2.0, 0.75];
     let currentRateIdx = 0;
     let synth = window.speechSynthesis;
-    let userToggledWhileSticky = false;
 
     const pageLang = document.documentElement.lang || 'en';
     const targetLang = pageLang.startsWith('pt') ? 'pt-BR' : 'en-US';
@@ -225,9 +217,6 @@ const { selector = '.post-content', title = '', label = 'Listen to Article' } = 
     const handleToggleClick = (e: Event) => {
       e.preventDefault();
       const isCurrentlyExpanded = root?.classList.contains('is-expanded');
-      if (root?.classList.contains('is-sticky')) {
-        userToggledWhileSticky = true;
-      }
       if (!isCurrentlyExpanded) {
         root?.classList.add('is-active-player');
       }
@@ -387,7 +376,6 @@ const { selector = '.post-content', title = '', label = 'Listen to Article' } = 
       currentIndex = 0;
       clearHighlight();
       root?.classList.remove('is-active-player', 'is-sticky');
-      userToggledWhileSticky = false;
       updateUI();
       updateProgress();
     }

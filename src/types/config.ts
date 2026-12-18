@@ -72,7 +72,6 @@ export interface BlogConfig {
     localePrefixPolicy?:
       'redirect-to-default' | 'omit-default-prefix' | 'require-prefix';
     timezone: string;
-    faqs: LocalizedFAQ[];
   };
   author: {
     name: Localized;

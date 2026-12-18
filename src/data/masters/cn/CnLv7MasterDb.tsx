@@ -135,7 +135,7 @@ const CnLv7MasterDb = [
     teachers: ["Xuefeng Yicun"],
     disciples: [
       "Xianzong Cichan",
-      "Zhaoqing Daokuang",
+      "Zhaoqing Fayin Daokuang",
       "Baozi Guangyun",
       "Wang Yanbin",
     ],

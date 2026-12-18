@@ -1,4 +1,4 @@
-import languages, { DEFAULT_LOCALE } from '@/i18n/i18n.config.ts';
+import { DEFAULT_LOCALE } from '@/i18n/i18n.config.ts';
 
 export function footerPeriod(
   since: number | string,

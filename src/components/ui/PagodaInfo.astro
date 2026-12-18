@@ -113,7 +113,7 @@ const hasContent = Astro.slots.default;
       <div class="section">
         <div class="section-title">🙏 Chùa đang cần</div>
         <ul>
-          {needs.map(item => <li>{item}</li>)}
+          {needs.map((item: string) => <li>{item}</li>)}
         </ul>
       </div>
     )}
@@ -123,7 +123,7 @@ const hasContent = Astro.slots.default;
       <div class="section">
         <div class="section-title">🛠 Phương hướng hoàn thiện</div>
         <ul>
-          {directions.map(item => <li>{item}</li>)}
+          {directions.map((item: string) => <li>{item}</li>)}
         </ul>
       </div>
     )}
@@ -133,7 +133,7 @@ const hasContent = Astro.slots.default;
       <div class="section">
         <div class="section-title">🧘‍♂️ Kế hoạch khóa tu</div>
         <ul>
-          {retreats.map(item => <li>{item}</li>)}
+          {retreats.map((item: string) => <li>{item}</li>)}
         </ul>
       </div>
     )}

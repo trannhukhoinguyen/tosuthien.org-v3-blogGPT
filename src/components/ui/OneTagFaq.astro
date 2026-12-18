@@ -1,5 +1,4 @@
 ---
-import config from '../../../blog.config.ts';
 import { t, pageLocale } from '@/lib/i18n.ts';
 
 const lang = pageLocale(Astro.routePattern);
@@ -23,14 +22,6 @@ const ui = t(lang);
 				<p class="mt-3 hidden text-xs text-ink-soft" data-ask-foot>{ui.oneTagFaqNote} <button type="button" class="underline underline-offset-2" data-ask-reset>{ui.oneTagFaqSecondButtonLabel}</button></p>
 			</ask-page>
 		</div>
-		<dl class="divide-y divide-line">
-			{config.site.faqs[lang].map((f) => (
-				<div class="py-4">
-					<dt class="font-display text-lg font-semibold">{f.q}</dt>
-					<dd class="mt-1 leading-relaxed text-ink-soft">{f.a}</dd>
-				</div>
-			))}
-		</dl>
 	</div>
 </section>
 
